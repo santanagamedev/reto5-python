@@ -1,8 +1,18 @@
 # Reto 5 - Evaluación final POA
-# Problema 2
 # Carlos Albeto Vargas Santana
 # Fundamentos de Programación
 # Estudiante Ingeniería Multimedia
+
+# Problema 2:
+# Por medio de una funcion aplicar 15% de descuento sobre el precio base a productos que cumplan las siguientes condiciones:
+# 1. Pertenezcan a una categoria inicialmente definida.
+# 2. Su precio sea mayor a uno inicialmente establecido.
+
+# Requisitos:
+# Fornato matriz: [Nombre del producto, Categoría, Precio base]
+# Matriz con minimo 6 productos.
+# Aplicación del descuento por medio de una funcion.
+# Salida: mostrar nombre producto, precio base y precio final luego de aplicar descuento (si corresponde).
 
 import os
 os.system('cls')
@@ -16,16 +26,16 @@ menu = [
     ["Sencillo", "Perro", 13000],
     ["Americano", "Perro", 15000],
     ["Americano Doble", "Perro", 17000],
-    ["Gaseosa", "Bebidas", 5000],
-    ["Limonada", "Bebidas", 6000],
-    ["Cerveza", "Bebidas", 7000],
+    ["Gaseosa", "Bebida", 5000],
+    ["Limonada", "Bebida", 6000],
+    ["Cerveza", "Bebida", 7000],
 ]
 
 # (Nombre en la lista, Título que se muestra en pantalla)
 categorias = [
     ("Hamburguesa", "Hamburguesas"),
     ("Perro", "Perros Calientes"),
-    ("Bebidas", "Bebidas"),
+    ("Bebida", "Bebidas"),
 ]
 
 print("RANDY'S FOOD\n")
@@ -55,7 +65,7 @@ def validador_descuento():
 
                 print(f"\n{categoria} {producto} Aplica decuento del 15%:")
                 print(f"Precio base: ${precio:,}") 
-                print(f"Descuento: ${precio:,}") 
+                print(f"Descuento: ${int(descuento):,}") 
                 print(f"Precio final: ${int(precio_final):,}") 
 
             else:
