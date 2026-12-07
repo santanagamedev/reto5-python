@@ -17,6 +17,7 @@
 import os
 os.system('cls')
 
+# Matriz del menu [Nombre del producto, Categoria, Precio Base]
 menu = [
     ["Sencilla", "Hamburguesa", 15000],
     ["Con Queso", "Hamburguesa", 17000],
@@ -38,6 +39,16 @@ categorias = [
     ("Bebida", "Bebidas"),
 ]
 
+CATEGORIA_OBJETIVO = "Hamburguesa"
+UMBRAL_PRECIO = 20000
+PORCENTAJE_DESCUENTO = 0.15
+
+def calular_precio_final(categoria, precio_base):
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        return precio_base - (precio_base * PORCENTAJE_DESCUENTO)
+    return precio_base
+
+# ----- Presentacion del menu -----
 print("RANDY'S FOOD\n")
 print("Bienvenido a Comidas RANDY'S")
 print("Hoy tenemos descuento del 15% para hamburguesas con precio mayor a $20.000")
@@ -53,32 +64,17 @@ print("\n===================================")
 print("===================================")
 
 print("\nPrecio final de los productos:\n")
-descuento = 0
-precio_final = 0
 
-def validador_descuento():
-    for producto, categoria, precio  in menu:
-        if categoria == "Hamburguesa":
-            if precio > 20000:
-                descuento = precio * 0.15
-                precio_final = precio - descuento
+for producto, categoria, precio in menu:
+    precio_final = calular_precio_final(categoria, precio)
 
-                print(f"\n{categoria} {producto} Aplica decuento del 15%:")
-                print(f"Precio base: ${precio:,}") 
-                print(f"Descuento: ${int(descuento):,}") 
-                print(f"Precio final: ${int(precio_final):,}") 
-
-            else:
-                precio_final = precio
-                print(f"\n{categoria} {producto} No aplica descuento:")
-                print(f"Precio base: ${precio:,}")
-                print(f"Precio final: ${precio_final:,}") 
-
-        else:
-            precio_final = precio
-            print(f"\n{categoria} {producto} No aplica descuento:")
+    if precio_final < precio:
+        descuento = precio - precio_final
+        print(f"\n{categoria} {producto} - Aplica descuento del 15%:")
+        print(f"Precio base: ${precio:,}")
+        print(f"Descuento: ${int(descuento):,}")
+        print(f"Precio final: ${int(precio_final):,}")
+    else:
+            print(f"\n{categoria} {producto} - No aplica descuento:")
             print(f"Precio base: ${precio:,}")
-            print(f"Precio final: ${precio_final:,}") 
-
-
-validador_descuento()
+            print(f"Precio final: ${int(precio_final):,}")
