@@ -1,6 +1,6 @@
 # Reto 5 - Evaluación final POA
 # Carlos Albeto Vargas Santana
-# Fundamentos de Programación
+# Fundamentos de Programación - Grupo 213022_983
 # Estudiante Ingeniería Multimedia
 
 # Problema 2:
